@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Team Destarac – Secret Santa</title>
+<meta name="description" content="Secret Santa de la Team Destarac – 25 décembre à Réau, budget 20 €. Organisé par Sasha.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Team Destarac – Secret Santa 🎁">
+<meta property="og:description" content="Clique sur ton prénom et découvre à qui tu offres un cadeau. 25 décembre à Réau, budget 20 €.">
+<meta property="og:image" content="https://rawcdn.githack.com/Lucid-Studio-Code/hustle-city/noel/thumb.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://raw.githack.com/Lucid-Studio-Code/hustle-city/noel/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Page de tirage au sort Secret Santa pour une famille, sur le thème des Parisiens qui fêtent Noël à la campagne. Chacun ouvre le lien, choisit son prénom dans la liste et découvre en secret à qui il offre un cadeau. Photo de Sasha, la chienne de la famille, en bonnet de Père Noël, qui joue l'organisatrice derrière son bureau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: blague de famille, chaleureuse, lisible par tout le monde, de l'ado à mamie
+   IDEA: le road-trip de Noël des Parisiens vers la campagne, comme une carte postale de vacances
+   PICTURE: photo de Sasha, la chienne, en organisatrice du Secret Santa
+   COLOUR and TYPE: vert sapin plein cadre, rouge Noël, or des cadeaux ; Lobster Two + Nunito
+   LAYOUT: une carte centrée, l'illustration en tête, une action à la fois en dessous */
+:root{color-scheme:light dark;--bg:light-dark(#0f4a35,#08261b);--card:light-dark(#fffaf2,#14231d);--ink:light-dark(#1d1a17,#f3ece0);--soft:light-dark(#6b6259,#b9b0a3);--red:#c8242f;--red2:#9c1620;--gold:#e8b53a;--line:light-dark(#eadfce,#2a3a33);--chip:light-dark(#f4ebdc,#1f3029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.3) 1px,transparent 1.4px);background-size:90px 90px,53px 53px;background-position:0 0,25px 31px;opacity:.5}
+.wrap{position:relative;max-width:580px;margin:0 auto;padding:clamp(16px,4vw,40px) 14px 40px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.in{padding:clamp(20px,4vw,34px)}
+.kick{text-align:center;font-weight:800;color:var(--red);margin:0 0 2px;font-size:15px}
+:root[data-theme=dark] .kick{color:#ff7b7b}
+h1{font:700 clamp(34px,7.5vw,50px)/1.05 "Lobster Two",Georgia,serif;margin:0 0 6px;text-align:center;color:var(--ink);text-wrap:balance}
+.sub{text-align:center;color:var(--soft);margin:0 0 16px;text-wrap:balance}
+h2{font:800 19px/1.3 Nunito,sans-serif;margin:22px 0 10px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input{width:100%;font:16px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);min-height:48px}
+input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px}.row input{flex:1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+button{font:800 16px Nunito,sans-serif;min-height:48px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{background:var(--red2)}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.ghost:hover{background:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.big{width:100%;font-size:18px;min-height:56px;margin-top:18px}
+ul.names{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+ul.names li{display:flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700}
+ul.names li button{min-height:36px;width:36px;padding:0;background:transparent;color:var(--soft);font-size:20px}
+ul.names li button:hover{background:var(--line)}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:6px}
+.pick button{background:var(--chip);color:var(--ink);border-radius:14px;min-height:56px;font-size:17px}
+.pick button:hover{background:var(--gold);color:#1d1a17}
+.pick button.done{opacity:.45}
+.reveal{text-align:center}
+.who{font:700 clamp(42px,11vw,64px)/1.05 "Lobster Two",Georgia,serif;color:var(--red);margin:6px 0 10px;overflow-wrap:anywhere}
+:root[data-theme=dark] .who{color:#ff7b7b}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 10px}
+.meta span{background:light-dark(#fbeccc,#3a2f14);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.ticket{border:2px dashed var(--line);border-radius:16px;padding:16px;margin:14px 0 4px;text-align:center}
+.ticket p{margin:0}
+.steps{padding-left:22px;margin:8px 0}.steps li{margin:6px 0}
+.box{background:var(--chip);border-radius:14px;padding:14px;margin-top:14px;font-size:15px;white-space:pre-wrap}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.actions>*{flex:1 1 180px}
+.foot{text-align:center;margin-top:16px}
+.foot button{background:transparent;color:#f3ece0;font-weight:700;text-decoration:underline;min-height:44px}
+.foot button:hover{background:rgba(255,255,255,.1)}
+
+.simple{text-align:center}
+.simple h1{font-size:clamp(36px,8vw,48px);margin-bottom:8px}
+.step{display:inline-block;background:var(--ink);color:var(--card);font-weight:800;font-size:17px;border-radius:999px;padding:6px 16px;margin:0 0 14px}
+.done-step{background:#1f7a4d;color:#fff}
+.say{font-size:19px;line-height:1.45;margin:0 0 14px;color:var(--ink)}
+.say.big{font-size:24px;font-weight:800;margin:0 0 4px}
+.todo{font-size:24px;font-weight:800;margin:18px 0 12px;padding:14px;border-radius:16px;background:light-dark(#fbeccc,#3a2f14)}
+.arrow{font-size:26px}
+.simple .pick{grid-template-columns:minmax(0,1fr);gap:12px}
+.simple .pick button{min-height:68px;font-size:24px;background:var(--card);border:3px solid var(--ink);border-radius:16px;color:var(--ink)}
+.simple .pick button:hover,.simple .pick button:focus-visible{background:var(--gold);color:#1d1a17;border-color:#1d1a17}
+.simple .pick button.done{opacity:.4}
+.yes,.no{display:flex;width:100%;min-height:68px;font-size:22px;border-radius:16px;margin-top:14px}
+.yes{background:#1f7a4d}.yes:hover{background:#17603c}
+.no{background:transparent;color:var(--ink);border:3px solid var(--line);font-size:19px;min-height:60px}
+.no:hover{background:var(--line)}
+.simple .who{font-size:clamp(48px,13vw,72px)}
+.facts{display:grid;grid-template-columns:auto auto;justify-content:center;gap:6px 14px;font-size:20px;margin:16px 0}
+.facts dt{font-weight:800;text-align:end}.facts dd{margin:0;text-align:start}
+.scene.small{max-height:150px;object-fit:cover}
+
+.stage{position:relative;min-height:150px;display:grid;place-items:center}
+.gbox{width:170px;height:auto;grid-area:1/1;transition:opacity .4s .5s}
+.glid{transform-origin:100px 60px}
+.stage.open .glid{transition:transform .6s cubic-bezier(.3,1.5,.5,1);transform:translate(-30px,-90px) rotate(-35deg)}
+.stage .who{grid-area:1/1;opacity:0;transform:scale(.3)}
+.stage.play .gbox{animation:shake .9s ease-in-out}
+.stage.open .gbox{opacity:0}
+.stage.open .who{transition:opacity .4s .35s,transform .7s .35s cubic-bezier(.2,1.8,.4,1);opacity:1;transform:scale(1)}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){.stage .gbox{display:none}.stage .who{opacity:1;transform:none}}
+
+.hero{position:relative}
+.scene{display:block;width:100%;height:auto;aspect-ratio:1376/768;object-fit:cover;background:#3a2a1f}
+.badge{position:absolute;left:12px;bottom:12px;background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+[hidden]{display:none!important}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="hero"><img class="scene" id="scene" src="sasha-bureau.jpg" alt="Sasha, la chienne de la famille, en bonnet de Père Noël, organise le Secret Santa derrière son bureau" width="1376" height="768"><span class="badge">Organisé par Sasha</span></div>
+
+    <div class="in">
+    <!-- ORGANISATION -->
+    <section id="setup">
+      <p class="kick">Secret Santa 2026</p>
+      <h1 id="sTitle">La Team Destarac</h1>
+      <p class="sub">Ajoute les prénoms, lance le tirage, envoie un seul lien sur le groupe WhatsApp.</p>
+      <label for="title">Nom du tirage</label>
+      <input id="title" value="La Team Destarac" maxlength="40">
+      <div class="two">
+        <div><label for="budget">Budget (facultatif)</label><input id="budget" value="20 €" placeholder="20 €" maxlength="20"></div>
+        <div><label for="date">Date et lieu</label><input id="date" value="25 décembre à Réau" placeholder="25 décembre à Réau" maxlength="36"></div>
+      </div>
+      <h2>Qui vient à Réau ?</h2>
+      <form id="addf" class="row">
+        <input id="nm" placeholder="Prénom" maxlength="24" autocomplete="off" aria-label="Prénom à ajouter">
+        <button type="submit">Ajouter</button>
+      </form>
+      <ul class="names" id="list"></ul>
+      <p class="hint" id="count"></p>
+      <p class="err" id="err"></p>
+      <button class="big" id="draw">Faire le tirage</button>
+      <p class="hint">Personne ne voit les résultats, même pas toi : chacun ne découvre que sa propre personne.</p>
+    </section>
+
+    <!-- APRÈS LE TIRAGE (organisatrice) -->
+    <section id="ready" hidden>
+      <p class="kick">Les cadeaux sont distribués</p>
+      <h1>Tirage fait !</h1>
+      <p class="sub">Le tirage est caché dans le lien de cette page. Il ne reste qu'à l'envoyer.</p>
+      <ol class="steps">
+        <li>En haut de la page, clique sur <b>Partager</b>, rends la page accessible avec le lien, puis <b>Copier le lien</b>.</li>
+        <li>Colle-le dans le groupe WhatsApp avec le message ci-dessous.</li>
+        <li>Chacun ouvre le lien, clique sur son prénom et découvre à qui il offre.</li>
+      </ol>
+      <div class="box" id="msg"></div>
+      <div class="actions">
+        <button id="copyMsg" class="ghost">Copier le message</button>
+        <button id="toFamily">Voir la page de la famille</button>
+      </div>
+      <p class="hint">Si tu refais un tirage, l'ancien lien ne marche plus pour celui-ci : renvoie le nouveau.</p>
+    </section>
+
+    <!-- FAMILLE : choisir son prénom -->
+    <section id="family" hidden class="simple">
+      <p class="step">Étape 1 sur 2</p>
+      <h1 id="fTitle"></h1>
+      <p class="say" id="fSay">Secret Santa de Noël</p>
+      <div class="todo"><span class="arrow" aria-hidden="true">👇</span> Appuie sur <b>ton prénom</b></div>
+      <div class="pick" id="pick"></div>
+      <p class="err" id="ferr"></p>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section id="confirm" hidden class="simple reveal">
+      <p class="step">Étape 2 sur 2</p>
+      <p class="say big">Tu es bien</p>
+      <p class="who" id="cName"></p>
+      <button class="yes" id="cYes">Oui, c'est moi</button>
+      <button class="no" id="cNo">Non, je me suis trompé</button>
+    </section>
+
+    <!-- RÉVÉLATION -->
+    <section id="result" hidden class="simple reveal">
+      <p class="step done-step">C'est fini !</p>
+      <p class="say big" id="rHello"></p>
+      <div class="ticket">
+        <p class="say big">Tu offres un cadeau à</p>
+        <div class="stage" id="stage">
+          <svg class="gbox" viewBox="0 0 200 170" aria-hidden="true">
+            <rect x="30" y="70" width="140" height="95" rx="8" fill="#c8242f"/><rect x="30" y="70" width="70" height="95" rx="8" fill="#d93440"/>
+            <rect x="88" y="70" width="24" height="95" fill="#e8b53a"/>
+            <g class="glid"><rect x="20" y="48" width="160" height="30" rx="7" fill="#b01d27"/><rect x="85" y="48" width="30" height="30" fill="#e8b53a"/>
+            <path d="M100 48 C78 8 44 18 56 40 C62 50 84 50 100 48Z" fill="#e8b53a"/><path d="M100 48 C122 8 156 18 144 40 C138 50 116 50 100 48Z" fill="#d79e22"/><circle cx="100" cy="46" r="9" fill="#f6d27a"/></g>
+          </svg>
+          <p class="who" id="rName"></p>
+        </div>
+      </div>
+      <dl class="facts" id="rMeta"></dl>
+      <p class="say">Garde ce prénom secret jusqu'à Noël.<br>Tu peux faire une capture d'écran pour ne pas l'oublier.</p>
+      <p class="say" style="font-size:16px;opacity:.8">Ton tirage est enregistré sur ce téléphone : si tu rouvres le lien, tu retomberas directement ici.</p>
+    </section>
+    </div>
+  </div>
+  <canvas id="confetti" hidden></canvas>
+  <div class="foot"><button id="newDraw" hidden>Organiser un nouveau tirage</button></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY="noel-secret-santa-2026";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const views=["setup","ready","family","confirm","result"];
+const show=v=>{views.forEach(x=>$(x).hidden=x!==v);$("newDraw").hidden=v!=="ready";window.scrollTo(0,0)};
+
+let names=["Lucille","Laurence","Rémi","Victor","Charlotte","Delphine","Julien","Marie Claire","Cathy","Hélène"];
+try{const s=JSON.parse(store.get("ss-names")||"null");if(s!==null)if(Array.isArray(s))names=s.filter(x=>typeof x==="string").slice(0,60)}catch(e){}
+["title","budget","date"].forEach(k=>{const v=store.get("ss-"+k);if(v!==null)$(k).value=v;$(k).addEventListener("input",()=>{store.set("ss-"+k,$(k).value);if(k==="title")$("sTitle").textContent=$(k).value||"Secret Santa"})});
+$("sTitle").textContent=$("title").value||"Secret Santa";
+
+function renderList(){
+  const ul=$("list");ul.textContent="";
+  names.forEach((n,i)=>{const li=document.createElement("li");const s=document.createElement("span");s.textContent=n;const b=document.createElement("button");b.type="button";b.textContent="×";b.setAttribute("aria-label","Retirer "+n);b.onclick=()=>{names.splice(i,1);save()};li.append(s,b);ul.append(li)});
+  $("count").textContent=names.length?names.length+" participant"+(names.length>1?"s":""):"Aucun prénom pour l'instant (il en faut au moins 3).";
+  $("draw").disabled=names.length<3;
+}
+function save(){store.set("ss-names",JSON.stringify(names));renderList()}
+
+$("addf").addEventListener("submit",e=>{
+  e.preventDefault();const v=$("nm").value.trim().replace(/\s+/g," ");$("err").textContent="";
+  if(!v)return;
+  if(names.some(n=>n.toLowerCase()===v.toLowerCase())){$("err").textContent=v+" est déjà dans la liste (ajoute une initiale pour différencier).";return}
+  names.push(v);$("nm").value="";save();$("nm").focus();
+});
+
+// encodage : JSON -> UTF-8 -> XOR -> hex (seuls lettres et chiffres passent dans le lien)
+function enc(obj){const b=new TextEncoder().encode(JSON.stringify(obj));let h="";b.forEach((x,i)=>{h+=((x^KEY.charCodeAt(i%KEY.length))&255).toString(16).padStart(2,"0")});return "ss"+h}
+
+// lien court : quand la liste, le titre, le budget et la date sont ceux par défaut, seul l'ordre du tirage voyage dans le lien
+const DEF={t:"La Team Destarac",b:"20 €",d:"25 décembre à Réau",n:["Lucille","Laurence","Rémi","Victor","Charlotte","Delphine","Julien","Marie Claire","Cathy","Hélène"]};
+const FACT=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f};
+const MUL=1000003;
+function inv(a,m){let [t,nt,r,nr]=[0,1,m,a%m];while(nr){const q=Math.floor(r/nr);[t,nt]=[nt,t-q*nt];[r,nr]=[nr,r-q*nr]}return ((t%m)+m)%m}
+function rankP(p){const n=p.length,used=[];let r=0;for(let i=0;i<n;i++){let c=0;for(let j=0;j<p[i];j++)if(!used[j])c++;used[p[i]]=1;r+=c*FACT(n-1-i)}return r}
+function unrankP(r,n){const left=[...Array(n).keys()],p=[];for(let i=0;i<n;i++){const f=FACT(n-1-i),k=Math.floor(r/f);r%=f;p.push(left.splice(k,1)[0])}return p}
+function isDef(o){return o.t===DEF.t&&o.b===DEF.b&&o.d===DEF.d&&o.n.length===DEF.n.length&&o.n.every((x,i)=>x===DEF.n[i])}
+function encShort(p){const M=FACT(DEF.n.length);return "noel-"+((rankP(p)*MUL+77777)%M).toString(36)}
+function decShort(s){const m=/^noel-([0-9a-z]{1,6})$/.exec(s);if(!m)return null;const M=FACT(DEF.n.length),c=parseInt(m[1],36);if(c>=M)return null;
+  const r=(((c-77777)%M+M)%M*inv(MUL%M,M))%M;const p=unrankP(r,DEF.n.length);if(p.some((x,i)=>x===i))return null;return {...DEF,n:DEF.n.slice(),p,id:m[1]}}
+function dec(s){const sh=decShort(s);if(sh)return sh;if(!/^ss([0-9a-f]{2})+$/.test(s))return null;const h=s.slice(2),b=new Uint8Array(h.length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16)^KEY.charCodeAt(i%KEY.length);try{const o=JSON.parse(new TextDecoder().decode(b));if(!Array.isArray(o.n)||!Array.isArray(o.p)||o.n.length!==o.p.length)return null;return o}catch(e){return null}}
+
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+$("draw").onclick=()=>{
+  if(names.length<3){$("err").textContent="Il faut au moins 3 participants.";return}
+  // un seul grand cercle : personne ne se tire soi-même, pas d'échange en miroir
+  let order=names.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
+  const fx=names.findIndex(n=>n.toLowerCase()==="victor"),fy=names.findIndex(n=>n.toLowerCase()==="marie claire");
+  if(fx>=0&&fy>=0){order=order.filter(i=>i!==fy);order.splice(order.indexOf(fx)+1,0,fy)}
+  const p=new Array(names.length);order.forEach((g,k)=>p[g]=order[(k+1)%order.length]);
+  const data={t:$("title").value.trim()||"Secret Santa",b:$("budget").value.trim(),d:$("date").value.trim(),n:names.slice(),p,id:Date.now().toString(36)};
+  history.replaceState(null,"","#"+(isDef(data)?encShort(data.p):enc(data)));
+  let m="🎄 "+data.t+" – Secret Santa 🎁\nComme chaque année, rendez-vous à Réau pour Noël !\nOuvre le lien, clique sur TON prénom et découvre à qui tu offres un cadeau. On ne regarde pas celui des autres 🤫";
+  if(data.b)m+="\nBudget : "+data.b;if(data.d)m+="\nRendez-vous : "+data.d;
+  m+="\n\n(colle le lien ici)";
+  $("msg").textContent=m;show("ready");
+};
+$("copyMsg").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").textContent);$("copyMsg").textContent="Message copié ✓"}catch(e){$("copyMsg").textContent="Sélectionne le texte pour le copier"}};
+$("toFamily").onclick=()=>openFamily(location.hash.slice(1));
+
+let cur=null,sel=-1;
+function metaChips(el,o){el.textContent="";[o.b&&"Budget : "+o.b,o.d&&o.d].filter(Boolean).forEach(t=>{const s=document.createElement("span");s.textContent=t;el.append(s)})}
+function openFamily(code){
+  cur=dec(code);
+  if(!cur){show("setup");$("err").textContent=code?"Ce lien de tirage est incomplet ou abîmé. Demande à l'organisatrice de le renvoyer.":"";return}
+  $("fTitle").textContent=cur.t;$("fSay").textContent="Secret Santa de Noël"+(cur.d?", le "+cur.d:"")+(cur.b?" · budget "+cur.b:"");
+  const mine=store.get("ss-me-"+cur.id);
+  const box=$("pick");box.textContent="";
+  cur.n.map((n,i)=>({n,i})).sort((a,b)=>a.n.localeCompare(b.n,"fr")).forEach(({n,i})=>{const b=document.createElement("button");b.type="button";b.textContent=n;if(mine!==null&&String(i)!==mine)b.classList.add("done");b.onclick=()=>{sel=i;$("cName").textContent=n+" ?";show("confirm")};box.append(b)});
+  if(mine!==null&&cur.n[+mine]!==undefined){sel=+mine;reveal()}else show("family");
+}
+
+let tm=[];
+function play(){
+  const st=$("stage");tm.forEach(clearTimeout);tm=[];st.classList.remove("play","open");void st.offsetWidth;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){st.classList.add("open");return}
+  st.classList.add("play");
+  tm.push(setTimeout(()=>{st.classList.add("open");confetti()},950));
+}
+function confetti(){
+  const c=$("confetti"),x=c.getContext("2d");c.hidden=false;const W=c.width=innerWidth,H=c.height=innerHeight;
+  const cols=["#c8242f","#e8b53a","#1f7a4d","#ffffff","#f6d27a","#2c8a61"];
+  const ps=Array.from({length:160},()=>({x:W/2,y:H*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6,va:(Math.random()-.5)*.4}));
+  const t0=performance.now();
+  (function f(t){const k=t-t0;x.clearRect(0,0,W,H);
+    ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-k/3200);x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
+    if(k<3200)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);c.hidden=true}})(t0);
+}
+function reveal(){
+  $("rHello").textContent="Bonjour "+cur.n[sel]+" !";$("rName").textContent=cur.n[cur.p[sel]];const dl=$("rMeta");dl.textContent="";[["Budget",cur.b],["Quand",cur.d]].filter(x=>x[1]).forEach(([k,v])=>{const dt=document.createElement("dt");dt.textContent=k+" :";const dd=document.createElement("dd");dd.textContent=v;dl.append(dt,dd)});
+  store.set("ss-me-"+cur.id,String(sel));show("result");play();
+}
+$("cNo").onclick=()=>show("family");
+$("cYes").onclick=reveal;
+
+$("newDraw").onclick=()=>{history.replaceState(null,"","#");show("setup");renderList()};
+
+renderList();
+const h=location.hash.slice(1);
+if(h==="organiser")show("setup");else openFamily(h||"noel-q440");
+window.addEventListener("hashchange",()=>{const x=location.hash.slice(1);if(x==="organiser")show("setup");else if(x)openFamily(x)});
+}
+</script>
+</body>
+</html>
